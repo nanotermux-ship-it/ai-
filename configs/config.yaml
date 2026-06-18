@@ -1,0 +1,46 @@
+# =========================================================
+#  nano_ai_chatbot — إعدادات المشروع
+#  محسّن لهاتف Redmi Note 8 / Snapdragon 665 عبر Termux
+# =========================================================
+project:
+  name: "nano_ai_chatbot"
+  version: "1.0.0"
+  language: "arabic"
+
+data:
+  data_dir: "data"                  # كل ملفات data/*.txt تُجمع تلقائيًا
+  seen_titles_file: "data/seen_titles.json"
+  seen_hashes_file: "data/seen_paragraphs.json"
+  profile_file: "profile.json"
+  val_ratio: 0.10
+
+model:
+  type: "gru"
+  seq_len: 8
+  embed_dim: 64
+  hidden_dim: 128
+  num_layers: 2
+  min_freq: 2                       # الكلمات الأقل تكرارًا تُدمج في [UNK]
+  target_params: 500000             # سقف المعاملات الموصى به لهذا الهاتف
+
+training:
+  epochs: 60
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.01
+  label_smoothing: 0.05
+  grad_clip_norm: 1.0
+  patience: 8                       # إيقاف مبكر
+  lr_step_size: 15
+  lr_gamma: 0.8
+  augment_reverse: false            # تكرار العينات بترتيب كلمات معكوس (اختياري)
+  seed: 42
+
+checkpoint:
+  dir: "models"
+  filename: "nano_chat_model.pth"   # ملف واحد يُستبدل في مكانه (لا تراكم ملفات)
+  incremental: true                 # استكمال تلقائي من النموذج السابق إن وُجد
+
+inference:
+  max_new_tokens: 20
+  block_repeats: true
